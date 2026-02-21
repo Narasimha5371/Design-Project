@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Analytics Dashboard</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Analytics Dashboard</h1>
+    <h2>Summary</h2>
+    <table>
+        <tr><th>Event Type</th><th>Count</th></tr>
+        {% for evt, cnt in summary.items() %}
+            <tr><td>{{ evt }}</td><td>{{ cnt }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h2>User History (last 50)</h2>
+    <table>
+        <tr><th>Type</th><th>Payload</th><th>Time</th></tr>
+        {% for e in events %}
+            <tr><td>{{ e.event_type }}</td><td>{{ e.payload }}</td><td>{{ e.timestamp }}</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

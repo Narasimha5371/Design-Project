@@ -1,0 +1,24 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^python -m py_compile models\\.py main\\.py routes/sync\\.py database\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m py_compile$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m py_compile models\\.py main\\.py routes/sync\\.py routes/auth\\.py workers/generator_worker\\.py workers/translation_worker\\.py routes/tutor\\.py database\\.py utils/auth\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m py_compile routes/\\*\\.py utils/\\*\\.py models\\.py main\\.py database\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^python -m py_compile models\\.py main\\.py routes/sync\\.py routes/auth\\.py routes/notifications\\.py routes/analytics\\.py workers/generator_worker\\.py workers/translation_worker\\.py routes/tutor\\.py database\\.py utils/auth\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"/><title>Profile</title></head>
+<body>
+<h1>Profile</h1>
+<form method="post" action="/profile/me">
+    Name: <input name="name" value="{{ user.name }}"/><br/>
+    Email: <input name="email" value="{{ user.email }}"/><br/>
+    Password: <input name="password" type="password"/><br/>
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>

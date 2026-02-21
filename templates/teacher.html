@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Teacher Portal</title></head>
+<body>
+<h1>Teacher Portal</h1>
+<form method="post" action="/teacher/classrooms">
+    <h2>Create Classroom</h2>
+    Name: <input name="name"/><br/>
+    Description: <input name="description"/><br/>
+    <button type="submit">Create</button>
+</form>
+
+<h2>Your Classes</h2>
+<ul>
+{% for entry in class_data %}
+    {% set c = entry.class %}
+    <li>
+        <strong>{{ c.name }}</strong> (id {{ c.id }})
+        <div>
+            <h3>Members</h3>
+            <ul>
+            {% for u,r in entry.members %}
+                <li>{{ u.name }} ({{ r }})</li>
+            {% endfor %}
+            </ul>
+            <form method="post" action="/teacher/classrooms/{{ c.id }}/enroll">
+                <h4>Enroll user</h4>
+                User ID: <input name="user_id"/><br/>
+                Role: <select name="role"><option>student</option><option>teacher</option></select><br/>
+                <button type="submit">Enroll</button>
+            </form>
+            <h3>Assignments</h3>
+            <ul>
+            {% for a in entry.assignments %}
+                <li>{{ a.title }} (chapter {{ a.chapter_id }})</li>
+            {% endfor %}
+            </ul>
+            <form method="post" action="/teacher/classrooms/{{ c.id }}/assign">
+                <h4>New Assignment</h4>
+                Title: <input name="title"/><br/>
+                Chapter ID: <input name="chapter_id"/><br/>
+                <button type="submit">Assign</button>
+            </form>
+        </div>
+    </li>
+{% endfor %}
+</ul>
+</body>
+</html>
